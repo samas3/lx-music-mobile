@@ -518,5 +518,18 @@
   "version_title_latest": "🎉 目前版本已是最新 🎊",
   "version_title_new": "🌟 發現新版本 🌟",
   "version_title_unknown": "❓ 獲取最新版本資訊失敗 ❓",
-  "version_title_update": "🚀 軟體更新 🚀"
+  "version_title_update": "🚀 軟體更新 🚀",
+
+  "nav_acr": "歌曲搜尋",
+  "nav_lyric": "歌詞搜尋",
+  "download": "下載",
+  "setting_download": "下載",
+  "download.type1": "歌名 - 歌手",
+  "download.type2": "歌手 - 歌名",
+  "download.type3": "歌名",
+  "download.no_url": "未找到URL",
+  "download.error": "下載錯誤",
+  "download.success": "下載完成",
+  "download.failed": "下載失敗：內部錯誤",
+  "download.no_permission": "沒有存儲權限"
 }

@@ -5,6 +5,8 @@ import Mylist from '../Views/Mylist'
 import Leaderboard from '../Views/Leaderboard'
 import Setting from '../Views/Setting'
 import commonState, { type InitState as CommonState } from '@/store/common/state'
+import ACR from '../Views/ACR'
+import Lyric from '../Views/Lyric'
 
 
 const Main = () => {
@@ -28,6 +30,8 @@ const Main = () => {
       case 'nav_top': return <Leaderboard />
       case 'nav_love': return <Mylist />
       case 'nav_setting': return <Setting />
+      case 'nav_acr': return <ACR />
+      case 'nav_lyric': return <Lyric />
       case 'nav_search':
       default: return <Search />
     }

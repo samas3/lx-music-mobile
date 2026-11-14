@@ -11,6 +11,7 @@ import Backup from '../settings/Backup'
 import Other from '../settings/Other'
 import Version from '../settings/Version'
 import About from '../settings/About'
+import Download from '../settings/Download'
 import { createStyle } from '@/utils/tools'
 import { SETTING_SCREENS, type SettingScreenIds } from '../Main'
 
@@ -34,6 +35,7 @@ const ListItem = memo(({
     case 'player': return <Player />
     case 'lyric_desktop': return <LyricDesktop />
     case 'search': return <Search />
+    case 'download': return <Download />
     case 'list': return <List />
     case 'sync': return <Sync />
     case 'backup': return <Backup />

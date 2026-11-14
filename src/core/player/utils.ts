@@ -1,6 +1,7 @@
 import { clearPlayedList } from './playedList'
 import { SPLIT_CHAR } from '@/config/constant'
 import { state } from '@/store/dislikeList'
+import settingState from '@/store/setting/state'
 
 /**
  * 过滤列表中已播放的歌曲
@@ -21,7 +22,7 @@ export const filterMusicList = ({ playedList, listId, list, playerMusicInfo, dis
   /**
    * 下载目录
    */
-  // savePath: string
+  savePath: string
   /**
    * 播放器内当前歌曲（`playInfo.playerPlayIndex`指向的歌曲）
    */
@@ -118,7 +119,7 @@ export const filterList = async({ playedList, listId, list, playerMusicInfo, isN
     listId,
     list,
     playedList,
-    // savePath: global.lx.setting['download.savePath'],
+    savePath: "",// settingState['download.savePath'], by samas3: no longer supports custom path
     playerMusicInfo,
     dislikeInfo: { names: state.dislikeInfo.names, musicNames: state.dislikeInfo.musicNames, singerNames: state.dislikeInfo.singerNames },
     isNext,

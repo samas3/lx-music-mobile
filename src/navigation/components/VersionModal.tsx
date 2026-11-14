@@ -172,7 +172,6 @@ const VersionModal = ({ componentId }: { componentId: string }) => {
       downloadUpdate()
     }
   }
-
   return (
     <ModalContent>
       <Content title={title} newVersionInfo={versionInfo.newVersion} />

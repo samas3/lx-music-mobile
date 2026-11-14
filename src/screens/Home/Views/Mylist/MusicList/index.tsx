@@ -15,6 +15,7 @@ import ListMusicSearch, { type ListMusicSearchType } from './ListMusicSearch'
 import MusicPositionModal, { type MusicPositionModalType } from './MusicPositionModal'
 import MetadataEditModal, { type MetadataEditType, type MetadataEditProps } from '@/components/MetadataEditModal'
 import MusicToggleModal, { type MusicToggleModalType } from './MusicToggleModal'
+import DownloadModal, { type DownloadModalType } from '@/components/DownloadModal'
 
 
 export default () => {
@@ -34,6 +35,7 @@ export default () => {
   const isShowMultipleModeBar = useRef(false)
   const isShowSearchBarModeBar = useRef(false)
   const selectedInfoRef = useRef<SelectInfo>()
+  const downloadModalRef = useRef<DownloadModalType>(null)
   // console.log('render index list')
 
   const hancelMultiSelect = useCallback(() => {
@@ -117,6 +119,10 @@ export default () => {
     if (!selectedInfoRef.current || selectedInfoRef.current.musicInfo.source != 'local') return
     handleUpdateMusicInfo(selectedInfoRef.current.listId, selectedInfoRef.current.musicInfo, info)
   }, [])
+  const handleDownload = useCallback((info: SelectInfo) => {
+    if (info.musicInfo.source == 'local') return;
+    downloadModalRef.current?.show({ musicInfo: info.musicInfo, qualityId: '128k' })
+  }, [])
 
 
   return (
@@ -165,12 +171,14 @@ export default () => {
         onChangePosition={info => musicPositionModalRef.current?.show(info)}
         onToggleSource={info => musicToggleModalRef.current?.show(info)}
         onRemoveCache={info => { void clearMusicUrl(info.musicInfo) }}
+        onDownload={handleDownload}
       />
       <MetadataEditModal
         ref={metadataEditTypeRef}
         onUpdate={handleUpdateMetadata}
       />
       <MusicToggleModal ref={musicToggleModalRef} />
+      <DownloadModal ref={downloadModalRef}/>
     </View>
   )
 }

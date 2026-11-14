@@ -5,11 +5,13 @@ import SongList from '../Views/SongList'
 import Mylist from '../Views/Mylist'
 import Leaderboard from '../Views/Leaderboard'
 import Setting from '../Views/Setting'
+import ACR from '../Views/ACR'
 import commonState, { type InitState as CommonState } from '@/store/common/state'
 import { createStyle } from '@/utils/tools'
 import PagerView, { type PageScrollStateChangedNativeEvent, type PagerViewOnPageSelectedEvent } from 'react-native-pager-view'
 import { setNavActiveId } from '@/core/common'
 import settingState from '@/store/setting/state'
+import Lyric from '../Views/Lyric'
 
 const hideKeys = [
   'list.isShowAlbumName',
@@ -52,6 +54,77 @@ const SearchPage = () => {
 
   return visible ? component : null
 }
+
+
+const ACRPage = () => {
+    const [visible, setVisible] = useState(commonState.navActiveId == 'nav_acr')
+    const component = useMemo(() => <ACR />, [])
+    useEffect(() => {
+      let currentId: CommonState['navActiveId'] = commonState.navActiveId
+      const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
+        currentId = id
+        if (id == 'nav_acr') {
+          requestAnimationFrame(() => {
+            setVisible(true)
+          })
+        }
+      }
+      const handleHide = () => {
+        setVisible(false)
+      }
+      const handleConfigUpdated = (keys: Array<keyof LX.AppSetting>) => {
+        if (keys.some(k => hideKeys.includes(k))) handleHide()
+      }
+      global.state_event.on('navActiveIdUpdated', handleNavIdUpdate)
+      global.state_event.on('themeUpdated', handleHide)
+      global.state_event.on('languageChanged', handleHide)
+      global.state_event.on('configUpdated', handleConfigUpdated)
+  
+      return () => {
+        global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
+        global.state_event.off('themeUpdated', handleHide)
+        global.state_event.off('languageChanged', handleHide)
+        global.state_event.off('configUpdated', handleConfigUpdated)
+      }
+    }, [])
+  
+    return visible ? component : null
+  }
+  const LyricPage = () => {
+      const [visible, setVisible] = useState(commonState.navActiveId == 'nav_lyric')
+      const component = useMemo(() => <Lyric />, [])
+      useEffect(() => {
+        let currentId: CommonState['navActiveId'] = commonState.navActiveId
+        const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
+          currentId = id
+          if (id == 'nav_lyric') {
+            requestAnimationFrame(() => {
+              setVisible(true)
+            })
+          }
+        }
+        const handleHide = () => {
+          setVisible(false)
+        }
+        const handleConfigUpdated = (keys: Array<keyof LX.AppSetting>) => {
+          if (keys.some(k => hideKeys.includes(k))) handleHide()
+        }
+        global.state_event.on('navActiveIdUpdated', handleNavIdUpdate)
+        global.state_event.on('themeUpdated', handleHide)
+        global.state_event.on('languageChanged', handleHide)
+        global.state_event.on('configUpdated', handleConfigUpdated)
+    
+        return () => {
+          global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
+          global.state_event.off('themeUpdated', handleHide)
+          global.state_event.off('languageChanged', handleHide)
+          global.state_event.off('configUpdated', handleConfigUpdated)
+        }
+      }, [])
+    
+      return visible ? component : null
+    }
+
 const SongListPage = () => {
   const [visible, setVisible] = useState(commonState.navActiveId == 'nav_songlist')
   const component = useMemo(() => <SongList />, [])
@@ -183,13 +256,17 @@ const viewMap = {
   nav_songlist: 1,
   nav_top: 2,
   nav_love: 3,
-  nav_setting: 4,
+  nav_acr: 4,
+  nav_lyric: 5,
+  nav_setting: 6,
 }
 const indexMap = [
   'nav_search',
   'nav_songlist',
   'nav_top',
   'nav_love',
+  'nav_acr',
+  'nav_lyric',
   'nav_setting',
 ] as const
 
@@ -285,6 +362,12 @@ const Main = () => {
       </View>
       <View collapsable={false} key="nav_love" style={styles.pageStyle}>
         <MylistPage />
+      </View>
+      <View collapsable={false} key="nav_acr" style={styles.pageStyle}>
+        <ACRPage />
+      </View>
+      <View collapsable={false} key="nav_lyric" style={styles.pageStyle}>
+        <LyricPage />
       </View>
       <View collapsable={false} key="nav_setting" style={styles.pageStyle}>
         <SettingPage />

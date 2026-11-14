@@ -518,5 +518,18 @@
   "version_title_latest": "🎉 当前版本已是最新 🎊",
   "version_title_new": "🌟 发现新版本 🌟",
   "version_title_unknown": "❓ 获取最新版本信息失败 ❓",
-  "version_title_update": "🚀 软件更新 🚀"
+  "version_title_update": "🚀 软件更新 🚀",
+
+  "nav_acr": "听歌识曲",
+  "nav_lyric": "歌词搜索",
+  "download": "下载",
+  "setting_download": "下载",
+  "download.type1": "歌名 - 歌手",
+  "download.type2": "歌手 - 歌名",
+  "download.type3": "歌名",
+  "download.no_url": "未找到URL",
+  "download.error": "下载失败",
+  "download.success": "下载完成",
+  "download.failed": "下载失败：内部错误",
+  "download.no_permission": "没有存储权限"
 }

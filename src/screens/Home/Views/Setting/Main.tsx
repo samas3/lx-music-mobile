@@ -10,12 +10,14 @@ import Backup from './settings/Backup'
 import Other from './settings/Other'
 import Version from './settings/Version'
 import About from './settings/About'
+import Download from './settings/Download'
 
 export const SETTING_SCREENS = [
   'basic',
   'player',
   'lyric_desktop',
   'search',
+  'download',
   'list',
   'sync',
   'backup',
@@ -51,6 +53,7 @@ const Main = forwardRef<MainType, {}>((props, ref) => {
       case 'player': return <Player />
       case 'lyric_desktop': return <LyricDesktop />
       case 'search': return <Search />
+      case 'download': return <Download />
       case 'list': return <List />
       case 'sync': return <Sync />
       case 'backup': return <Backup />

@@ -518,5 +518,18 @@
   "version_title_latest": "🎉 The current version is already the latest 🎊",
   "version_title_new": "🌟 New version found 🌟",
   "version_title_unknown": "❓ Failed to get the latest version information ❓",
-  "version_title_update": "🚀 App update 🚀"
+  "version_title_update": "🚀 App update 🚀",
+
+  "nav_acr": "ACR",
+  "nav_lyric": "Lyrics Search",
+  "download": "Download",
+  "setting_download": "Download",
+  "download.type1": "Name - Artist",
+  "download.type2": "Artist - Name",
+  "download.type3": "Name",
+  "download.no_url": "Cannot find URL",
+  "download.error": "Download error",
+  "download.success": "Download success",
+  "download.failed": "Download failed: internal error",
+  "download.no_permission": "No permission to write file"
 }
